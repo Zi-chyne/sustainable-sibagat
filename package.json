@@ -1,0 +1,19 @@
+{
+  "name": "earthy-roots-market-root",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "start": "concurrently --names \"BACKEND,FRONTEND\" --prefix-colors \"blue,green\" \"npm run start:backend\" \"npm run start:frontend\"",
+    "start:backend": "cd .\\earthy-roots-market-main\\backend && npm start",
+    "start:frontend": "cd .\\earthy-roots-market-main && npm start",
+    "dev": "npm start",
+    "build": "cd .\\earthy-roots-market-main && npm run build",
+    "preview": "cd .\\earthy-roots-market-main && npm run preview",
+    "install:app": "cd .\\earthy-roots-market-main && npm install",
+    "install:backend": "cd .\\earthy-roots-market-main\\backend && npm install",
+    "install:all": "npm run install:app && npm run install:backend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}

@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Secrets - never commit
+.env
+**/backend/.env
+**/backend/.env.*
+!**/backend/.env.example
+
+# Build output
+dist/
+dist-ssr/
+dev-dist/
+*.tsbuildinfo
+
+# Logs
+*.log
+
+# Original image uploads (copies live in src/assets)
+/camote.jpg
+/kalabasa.jpg
+/okra.jpg
+/repolyo.jpg
+/talong.jpg
+
+# Editor / OS
+.vscode/*
+.idea
+.DS_Store

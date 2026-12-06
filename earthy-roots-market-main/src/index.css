@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* PWA and Mobile Optimizations */
+@media (display-mode: standalone) {
+  body {
+    /* Add padding for safe areas on mobile */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Prevent text selection on mobile for better app-like experience */
+@media (max-width: 768px) {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+  
+  button, a {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* Improve touch targets on mobile */
+@media (max-width: 768px) {
+  button, a, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Nature-inspired color palette */
+    --background: 35 25% 97%;
+    --foreground: 25 20% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 25 20% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 20% 15%;
+
+    /* Deep forest green as primary */
+    --primary: 152 55% 25%;
+    --primary-foreground: 0 0% 98%;
+    --primary-hover: 152 55% 20%;
+
+    /* Sage green as secondary */
+    --secondary: 120 15% 75%;
+    --secondary-foreground: 25 20% 15%;
+
+    /* Warm terracotta accent */
+    --accent: 15 75% 60%;
+    --accent-foreground: 0 0% 98%;
+
+    --muted: 35 20% 88%;
+    --muted-foreground: 25 15% 45%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 35 20% 85%;
+    --input: 35 20% 85%;
+    --ring: 152 55% 25%;
+
+    --radius: 0.75rem;
+    
+    /* Custom nature gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(152 55% 25%) 0%, hsl(152 45% 35%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(35 25% 97%) 100%);
+    
+    /* Organic shadows */
+    --shadow-soft: 0 4px 20px -2px hsl(152 55% 25% / 0.08);
+    --shadow-medium: 0 8px 30px -4px hsl(152 55% 25% / 0.12);
+    --shadow-strong: 0 20px 40px -8px hsl(152 55% 25% / 0.16);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 25 20% 12%;
+    --foreground: 35 25% 95%;
+
+    --card: 25 18% 15%;
+    --card-foreground: 35 25% 95%;
+
+    --popover: 25 18% 15%;
+    --popover-foreground: 35 25% 95%;
+
+    --primary: 152 50% 45%;
+    --primary-foreground: 0 0% 98%;
+    --primary-hover: 152 50% 40%;
+
+    --secondary: 120 12% 35%;
+    --secondary-foreground: 35 25% 95%;
+
+    --accent: 15 70% 55%;
+    --accent-foreground: 0 0% 98%;
+
+    --muted: 25 15% 25%;
+    --muted-foreground: 35 20% 65%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 35 25% 95%;
+
+    --border: 25 15% 25%;
+    --input: 25 15% 25%;
+    --ring: 152 50% 45%;
+    
+    --gradient-hero: linear-gradient(135deg, hsl(152 50% 35%) 0%, hsl(152 40% 45%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(25 18% 15%) 0%, hsl(25 18% 18%) 100%);
+    
+    --shadow-soft: 0 4px 20px -2px hsl(0 0% 0% / 0.3);
+    --shadow-medium: 0 8px 30px -4px hsl(0 0% 0% / 0.4);
+    --shadow-strong: 0 20px 40px -8px hsl(0 0% 0% / 0.5);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
